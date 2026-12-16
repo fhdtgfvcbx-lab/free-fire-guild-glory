@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ guild.name }} · Guild Glory{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">FREE FIRE · GUILD TRACKER</p>
+    <h1>{{ guild.name }}</h1>
+    <p class="muted">Guild UID: {{ guild.uid or "Not set" }} <span class="dot">•</span> Region: {{ guild.region }}</p>
+    <p class="subtle">A community dashboard for recording member glory. Data is not fetched from Garena.</p>
+  </div>
+  <div class="hero-emblem">FF<span>GLORY</span></div>
+</section>
+
+<section class="stats">
+  <article class="stat-card"><span>REGISTERED MEMBERS</span><strong>{{ member_count }}</strong></article>
+  <article class="stat-card"><span>TOTAL RECORDED GLORY</span><strong>{{ "{:,}".format(total_glory) }}</strong></article>
+  <article class="stat-card"><span>TOP MEMBER</span><strong class="top-name">{{ members[0].player_name if members else "—" }}</strong></article>
+</section>
+
+<div class="section-heading">
+  <div><p class="eyebrow">GUILD RANKINGS</p><h2>Glory leaderboard</h2></div>
+  {% if logged_in %}
+    <div class="actions">
+      <a class="button secondary" href="{{ url_for('edit_guild') }}">Edit guild</a>
+      <a class="button" href="{{ url_for('add_member') }}">+ Add member</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>RANK</th><th>PLAYER</th><th>UID</th><th>RECORDED GLORY</th>{% if logged_in %}<th>ACTIONS</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for member in members %}
+    <tr>
+      <td><span class="rank {% if loop.index == 1 %}gold{% elif loop.index == 2 %}silver{% elif loop.index == 3 %}bronze{% endif %}">#{{ loop.index }}</span></td>
+      <td class="player">{{ member.player_name }}{% if member.notes %}<small>{{ member.notes }}</small>{% endif %}</td>
+      <td class="uid">{{ member.uid }}</td>
+      <td class="glory">{{ "{:,}".format(member.glory) }}</td>
+      {% if logged_in %}
+      <td><div class="row-actions">
+        <a href="{{ url_for('edit_member', member_id=member.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('delete_member', member_id=member.id) }}" onsubmit="return confirm('Remove this member?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="danger-link" type="submit">Delete</button>
+        </form>
+      </div></td>
+      {% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="{{ 5 if logged_in else 4 }}" class="empty">No members yet. Admin can log in and add the first member.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="footnote">Glory values are manually maintained by the guild admin. Last update is stored per member.</p>
+{% endblock %}

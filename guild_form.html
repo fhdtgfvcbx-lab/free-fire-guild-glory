@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Guild settings · Guild Glory{% endblock %}
+{% block content %}
+<div class="form-card">
+  <p class="eyebrow">GUILD PROFILE</p><h1>Guild settings</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Guild name<input name="name" value="{{ guild.name }}" maxlength="80" required></label>
+    <label>Guild UID<input name="uid" value="{{ guild.uid }}" maxlength="32" placeholder="Enter guild UID"></label>
+    <label>Region<input name="region" value="{{ guild.region }}" maxlength="40" placeholder="e.g. Pakistan"></label>
+    <div class="form-actions"><a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="button" type="submit">Save changes</button></div>
+  </form>
+</div>
+{% endblock %}

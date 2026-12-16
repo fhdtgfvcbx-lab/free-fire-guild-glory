@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · Guild Glory{% endblock %}
+{% block content %}
+<div class="form-card">
+  <p class="eyebrow">MEMBER MANAGEMENT</p><h1>{{ page_title }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Player name<input name="player_name" value="{{ member.player_name if member else '' }}" maxlength="60" required placeholder="Player display name"></label>
+    <label>Player UID<input name="uid" value="{{ member.uid if member else '' }}" maxlength="32" required placeholder="Free Fire UID"></label>
+    <label>Glory value<input type="number" name="glory" min="0" max="2000000000" value="{{ member.glory if member else 0 }}" required></label>
+    <label>Notes <span class="muted">(optional)</span><input name="notes" value="{{ member.notes if member else '' }}" maxlength="250" placeholder="Optional note"></label>
+    <div class="form-actions"><a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="button" type="submit">Save member</button></div>
+  </form>
+</div>
+{% endblock %}
