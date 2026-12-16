@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin login · Guild Glory{% endblock %}
+{% block content %}
+<div class="form-card narrow">
+  <p class="eyebrow">RESTRICTED AREA</p><h1>Admin login</h1>
+  <p class="muted">Sign in to manage guild details and member glory.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Username<input name="username" autocomplete="username" required maxlength="80"></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="button full" type="submit">Sign in</button>
+  </form>
+  <p class="footnote">Credentials are configured in Railway Variables. Change the defaults before deployment.</p>
+</div>
+{% endblock %}
